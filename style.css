@@ -1,0 +1,920 @@
+* {
+    box-sizing: border-box;
+}
+/* ===== Шапка главной ===== */
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1f1f1f;
+    margin: 0 0 6px;
+}
+
+.hero .subtitle {
+    color: #e75480;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+    margin: 0;
+}
+
+/* ===== Меню-карточки ===== */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 24px;
+    background: #ffffff;
+    border: 1px solid #f3d9e2;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(231, 84, 128, 0.06);
+    color: #1f1f1f;
+    text-decoration: none;
+    border-bottom: 1px solid #f3d9e2;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: #e75480;
+    box-shadow: 0 6px 16px rgba(231, 84, 128, 0.15);
+}
+
+.card-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: #e75480;
+    min-width: 40px;
+}
+
+.card-text {
+    display: block;
+}
+
+.card-title {
+    display: block;
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 2px;
+    color: #1f1f1f;
+}
+
+.card-desc {
+    display: block;
+    font-size: 13px;
+    color: #777;
+}
+
+body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #fff7fa;
+    color: #1f1f1f;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    line-height: 1.65;
+    font-size: 16px;
+}
+
+h2 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    margin: 0 0 12px;
+    color: #111;
+}
+
+h2::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #e75480;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+section {
+    background: #ffffff;
+    border: 1px solid #f3d9e2;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(231, 84, 128, 0.06);
+}
+
+p {
+    margin: 8px 0 14px;
+    color: #444;
+}
+
+button {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 8px 18px;
+    color: #fff;
+    background: #e75480;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+}
+
+button:hover {
+    background: #c9406a;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+a {
+    color: #e75480;
+    text-decoration: none;
+    border-bottom: 1px dashed #e75480;
+}
+
+a:hover {
+    border-bottom-style: solid;
+}
+
+#computerInfo {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #fdeef3;
+    border-left: 3px solid #e75480;
+    border-radius: 4px;
+    color: #333;
+}
+
+#computerInfo:empty {
+    display: none;
+}
+
+/* ===== Меню навигации между страницами ===== */
+nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    padding: 6px;
+    background: #ffffff;
+    border: 1px solid #f3d9e2;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(231, 84, 128, 0.06);
+}
+
+nav a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e75480;
+    border: none;
+    border-radius: 6px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+nav a:hover {
+    background: #fdeef3;
+    border-bottom: none;
+}
+
+/* Активная страница — выделяется заливкой */
+nav a.active {
+    background: #e75480;
+    color: #ffffff;
+}
+
+/* ===== Результат задания 4 ===== */
+#result {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #fdeef3;
+    border-left: 3px solid #e75480;
+    border-radius: 4px;
+    color: #333;
+    font-weight: 600;
+}
+
+#result:empty {
+    display: none;
+}
+/* Кнопка-гамбургер */
+.burger {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 44px;
+    height: 44px;
+    background: #ffffff;
+    border: 1px solid #f3d9e2;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(231, 84, 128, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 30;
+    padding: 0;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.burger:hover { background: #fdeef3; transform: translateY(-1px); }
+
+.burger span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #e75480;
+    border-radius: 2px;
+}
+
+/* Затемнение */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 31, 31, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+.overlay.show { opacity: 1; pointer-events: auto; }
+
+/* Шторка слева */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    max-width: 85vw;
+    height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #f3d9e2;
+    box-shadow: 8px 0 24px rgba(231, 84, 128, 0.12);
+    transform: translateX(-105%);
+    transition: transform 0.35s ease;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar.open { transform: translateX(0); }
+
+.sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid #f3d9e2;
+    font-weight: 600;
+    color: #e75480;
+}
+
+.close-btn {
+    background: transparent;
+    color: #e75480;
+    border: 1px solid #f3d9e2;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.close-btn:hover { background: #fdeef3; }
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 4px;
+}
+
+.sidebar-nav a {
+    padding: 12px 16px;
+    border-radius: 8px;
+    color: #1f1f1f;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.sidebar-nav a:hover {
+    background: #fdeef3;
+    color: #e75480;
+    border-bottom: none;
+}
+.sidebar-nav a.active {
+    background: #e75480;
+    color: #ffffff;
+}
+
+.figure-output {
+    font-family: monospace;
+    font-size: 20px;
+    line-height: 1.2;
+    white-space: pre;
+    margin-top: 20px;
+}
+.mult-table {
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-family: monospace;
+    font-size: 15px;
+}
+
+.mult-table td {
+    border: 1px solid #e0a0b0;
+    padding: 6px 10px;
+    text-align: right;
+    min-width: 40px;
+}
+
+.mult-table .table-title {
+    background-color: #e04f7a;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    padding: 8px;
+    border: none;
+}
+
+.mult-table tr:nth-child(even) td {
+    background-color: #fdf0f3;
+}
+.mult-table td.table-title {
+    background-color: #e04f7a !important;
+    color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+    padding: 10px;
+    border: none;
+    font-family: sans-serif;
+}
+.game-controls {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.game-status {
+    font-size: 20px;
+    font-weight: bold;
+    color: #e04f7a;
+    margin: 15px 0;
+    min-height: 24px;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px); 
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.memory-btn {
+    width: 100px;
+    height: 100px;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: #f0f0f0;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.1s;
+    user-select: none; 
+}
+
+.memory-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.memory-btn:active {
+    transform: scale(0.95);
+}
+
+.memory-btn.flash {
+    background-color: #e04f7a !important;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #e04f7a;
+}
+
+.memory-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+#figure {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;         /* круг; для квадрата уберите эту строку */
+    background-color: red;
+    margin: 20px 0;
+    transition: background-color 0.2s;   /* плавный переход — необязательно */
+}
+.shapes-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.shape {
+    width: 80px;
+    height: 80px;
+    background-color: red;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.shape.circle {
+    border-radius: 50%;
+}
+.autocomplete-wrap {
+    position: relative;
+    display: inline-block;
+    width: 300px;
+}
+
+#acInput {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.ac-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-top: none;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;          /* скрыт по умолчанию */
+    z-index: 100;
+}
+
+.ac-list li {
+    padding: 8px;
+    cursor: pointer;
+}
+
+.ac-list li:hover {
+    background: #eef;
+}
+/* ========== Стили для Задания 9 ========== */
+#speedDisplay {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #00ffcc;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 18px;
+    z-index: 1000;
+}
+
+/* ========== Стили для Задания 10 ========== */
+#dragContainer {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    border: 1px solid #ccc;
+    margin-top: 20px;
+    overflow: hidden;
+    background-color: #fafafa; /* Легкий фон, чтобы видеть границы */
+}
+
+#dropzone {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 200px;
+    height: 150px;
+    background: rgba(255, 0, 0, 0.2);
+    border: 2px dashed red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: red;
+    font-weight: bold;
+    text-align: center;
+    pointer-events: none; /* Чтобы клики проходили сквозь зону на блок */
+}
+
+#draggableBlock {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 120px;
+    height: 60px;
+    background: #4a90e2;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    user-select: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+.result-box table {
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+}
+.result-box th, .result-box td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    text-align: left;
+}
+.result-box th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+}
+/* ===== Калькулятор (Лаба 2.4) ===== */
+.calculator {
+    max-width: 340px;
+    margin: 15px 0;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.calc-display {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 55px;
+    line-height: 55px;
+    font-size: 24px;
+    text-align: right;
+    padding: 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fafafa;
+    margin-bottom: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.calc-buttons button {
+    height: 52px;
+    font-size: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #e9e9e9;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+}
+
+.calc-buttons button:hover { background: #dcdcdc; }
+.calc-buttons button:active { background: #c8c8c8; }
+
+.calc-buttons .calc-op { background: #ffd88a; }
+.calc-buttons .calc-op:hover { background: #ffcb5c; }
+
+.calc-buttons .calc-eq { background: #8fd19e; }
+.calc-buttons .calc-eq:hover { background: #6fc382; }
+
+.calc-buttons .calc-clear { background: #f39c9c; }
+.calc-buttons .calc-clear:hover { background: #ec8080; }
+
+/* =================================
+   GOLD CLICKER — ОБЩИЙ СТИЛЬ ЛАБ
+================================= */
+
+.app {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Шапка игры */
+.app header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 2px 24px;
+}
+
+.app .brand {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #1f1f1f;
+}
+
+.app .brand span {
+    color: #e75480;
+}
+
+.app .user-chip {
+    color: #777;
+    font-size: 12px;
+}
+
+/* Карточки */
+.app .panel {
+    background: #ffffff;
+    border: 1px solid #f3d9e2;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(231, 84, 128, 0.07);
+    color: #1f1f1f;
+}
+
+.app .balance-card {
+    text-align: center;
+}
+
+.app .eyebrow {
+    color: #777;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.app .balance {
+    color: #e75480;
+    font-size: clamp(38px, 12vw, 52px);
+    font-weight: 800;
+    margin: 8px 0;
+    line-height: 1.2;
+}
+
+.app .subline,
+.app .hint {
+    color: #777;
+    font-size: 13px;
+}
+
+/* Игровая монета */
+.app .coin-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 24px auto 16px;
+}
+
+.app .coin {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 6px solid #f3b2c7;
+    background: radial-gradient(
+        circle at 30% 25%,
+        #fff0a8,
+        #ffd76a 40%,
+        #f2ad36 85%
+    );
+    color: #a65c20;
+    font-size: 72px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 7px 0 #d98b35,
+                0 12px 25px rgba(231, 84, 128, 0.15);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.1s ease;
+    touch-action: manipulation;
+}
+
+.app .coin:active {
+    transform: translateY(5px) scale(.97);
+    box-shadow: 0 2px 0 #d98b35;
+}
+
+/* Статистика */
+.app .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.app .stat {
+    background: #fff7fa;
+    border: 1px solid #f3d9e2;
+    border-radius: 10px;
+    padding: 12px 5px;
+    text-align: center;
+}
+
+.app .stat strong {
+    display: block;
+    font-size: 20px;
+    color: #e75480;
+}
+
+.app .stat span {
+    display: block;
+    color: #777;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+/* Заголовок магазина */
+.app .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 24px 3px 12px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+.app .section-title small {
+    color: #e75480;
+    font-size: 11px;
+}
+
+/* Товары магазина */
+.app .shop-list {
+    display: grid;
+    gap: 12px;
+}
+
+.app .shop-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: #fff7fa;
+    border: 1px solid #f3d9e2;
+    border-radius: 10px;
+}
+
+.app .item-icon {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: #fdeef3;
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.app .item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.app .item-info b {
+    display: block;
+    color: #1f1f1f;
+    font-size: 14px;
+}
+
+.app .item-info small {
+    display: block;
+    color: #777;
+    font-size: 11px;
+    line-height: 1.4;
+    margin-top: 4px;
+}
+
+/* Кнопки покупки */
+.app .buy {
+    background: #e75480;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    min-width: 85px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.app .buy:hover {
+    background: #c9406a;
+}
+
+.app .buy:disabled {
+    background: #e7cbd4;
+    color: #ffffff;
+    cursor: not-allowed;
+}
+
+/* Нижние кнопки */
+.app .bottom-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.app .secondary {
+    flex: 1;
+    background: #ffffff;
+    color: #e75480;
+    border: 1px solid #e75480;
+    border-radius: 8px;
+    padding: 12px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.app .secondary:hover {
+    background: #fdeef3;
+}
+
+/* Примечание */
+.app .note {
+    margin-top: 18px;
+    color: #777;
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Уведомления */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 25px;
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    pointer-events: none;
+    background: #e75480;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .2s;
+    z-index: 100;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Всплывающие монеты */
+.float {
+    position: fixed;
+    pointer-events: none;
+    color: #e75480;
+    font-weight: 900;
+    font-size: 24px;
+    animation: floatUp .7s ease-out forwards;
+    z-index: 105;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-65px);
+        opacity: 0;
+    }
+}
+
+/* Адаптация под телефон */
+@media (max-width: 360px) {
+    .app .coin {
+        width: 145px;
+        height: 145px;
+        font-size: 60px;
+    }
+
+    .app .panel {
+        padding: 15px;
+    }
+
+    .app .buy {
+        min-width: 72px;
+        padding: 9px 6px;
+        font-size: 12px;
+    }
+}

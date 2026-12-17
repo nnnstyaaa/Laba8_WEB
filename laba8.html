@@ -1,0 +1,164 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7fa">
+
+  <title>Gold Clicker — Telegram Mini App</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <button class="burger" onclick="openMenu()" aria-label="Меню">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-head">
+      <span>Меню</span>
+      <button class="close-btn" onclick="closeMenu()">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html">Главная</a>
+      <a href="taks1.html">Лабораторная работа 2.1</a>
+      <a href="Laba2.html">Лабораторная работа 2.2</a>
+      <a href="Laba3.html">Лабораторная работа 2.3</a>
+      <a href="Laba5.html">Лабораторная работа 2.4</a>
+      <a href="Laba4.html">Лабораторная работа 2.5</a>
+      <a href="Laba6.html">Лабораторная работа 2.6</a>
+      <a href="laba8.html" class="active">Лабораторная работа 2.8</a>
+
+    </nav>
+
+  </aside>
+
+  <main class="app">
+
+    <header>
+      <div class="brand">
+        GOLD <span>CLICKER</span>
+      </div>
+
+      <div class="user-chip" id="userLabel">
+        Гость
+      </div>
+    </header>
+
+    <section class="panel balance-card" aria-label="Игровой баланс">
+
+      <div class="eyebrow">Твой баланс</div>
+
+      <div class="balance" id="balance">0 🪙</div>
+
+      <div class="subline" id="incomeLine">
+        +1 монета за нажатие
+      </div>
+
+      <div class="coin-wrap">
+        <button
+          class="coin"
+          id="coinButton"
+          aria-label="Нажми, чтобы заработать монеты"
+        >₿</button>
+      </div>
+
+      <div class="hint">
+        Нажимай на монету, чтобы заработать!
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong id="clickPower">1</strong>
+          <span>За клик</span>
+        </div>
+
+        <div class="stat">
+          <strong id="autoPower">0</strong>
+          <span>В секунду</span>
+        </div>
+
+        <div class="stat">
+          <strong id="bestScore">0</strong>
+          <span>Рекорд</span>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-title">
+      <span>🛒 Магазин улучшений</span>
+      <small>Прокачай доход</small>
+    </div>
+
+    <section class="panel shop-list">
+
+      <div class="shop-item">
+        <div class="item-icon">👆</div>
+
+        <div class="item-info">
+          <b>Сильный клик</b>
+          <small>
+            Увеличивает доход за нажатие на +1.
+            Цена растёт с каждым уровнем.
+          </small>
+        </div>
+
+        <button class="buy" id="buyClick">50 🪙</button>
+      </div>
+
+      <div class="shop-item">
+        <div class="item-icon">🤖</div>
+
+        <div class="item-info">
+          <b>Автокликер</b>
+          <small>
+            Автоматически приносит монеты каждую секунду.
+          </small>
+        </div>
+
+        <button class="buy" id="buyAuto">200 🪙</button>
+      </div>
+
+    </section>
+
+    <div class="bottom-row">
+      <button class="secondary" id="shareButton">
+        ↗ Поделиться результатом
+      </button>
+
+      <button class="secondary" id="resetButton">
+        Сбросить
+      </button>
+    </div>
+
+    <p class="note">
+      Прогресс сохраняется на этом устройстве.
+    </p>
+
+  </main>
+
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- Скрипты -->
+  <script src="menu.js"></script>
+  <script src="script8.js"></script>
+
+</body>
+</html>
